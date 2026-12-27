@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreading depolarization: a slow wave in the cortex</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="course">MECH0790 Homework 1</p>
+  <h1>Spreading depolarization</h1>
+  <p class="lead">A wave of potassium that crosses the cortex at about 3&nbsp;mm per minute in migraine aura and around strokes. This page solves the Hodgkin–Grafstein equation for it, live in your browser.</p>
+  <p class="eq"><i>K<sub>t</sub></i> = <i>D K<sub>xx</sub></i> + <i>k</i>&thinsp;(<i>K</i>−<i>K</i><sub>0</sub>)(<i>K</i>−<i>K</i><sub>θ</sub>)(<i>K</i><sub>max</sub>−<i>K</i>)&thinsp;/&thinsp;(<i>K</i><sub>max</sub>−<i>K</i><sub>0</sub>)² − <i>k w</i>&thinsp;(<i>K</i>−<i>K</i><sub>0</sub>)</p>
+  <p class="eq"><i>w<sub>t</sub></i> = [&hairsp;(<i>K</i>−<i>K</i><sub>0</sub>)&thinsp;/&thinsp;(<i>K</i><sub>max</sub>−<i>K</i><sub>0</sub>) − <i>w</i>&hairsp;]&thinsp;/&thinsp;τ</p>
+</header>
+
+<main>
+<section aria-labelledby="h1d">
+  <h2 id="h1d">A 12 mm strip of cortex</h2>
+  <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+  <p id="note" class="note"></p>
+  <div class="split">
+    <form id="controls" onsubmit="return false"></form>
+    <div class="plots">
+      <div class="play">
+        <button id="play" type="button">Play</button>
+        <input id="time" type="range" min="0" max="240" value="80" aria-label="Time">
+        <output id="tlabel"></output>
+      </div>
+      <h3>Extracellular potassium now</h3>
+      <canvas id="profile" height="230"></canvas>
+      <h3>Recovery variable <i>w</i> now</h3>
+      <canvas id="rec" height="110"></canvas>
+      <h3>The whole solution, as a map over space and time</h3>
+      <canvas id="map" height="270"></canvas>
+      <p class="legend"><span class="ramp" aria-hidden="true"></span> <span>4 mM (rest) to 60 mM (depolarized)</span> <span class="dash" aria-hidden="true"></span> <span>slope of the exact front speed</span></p>
+      <p id="outcome" class="outcome" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="hc">
+  <h2 id="hc">Does the solver tell the truth?</h2>
+  <p>These checks rerun whenever you change a parameter. The first three restart from the exact front with recovery switched off, where the answer is known.</p>
+  <table id="checks"><thead><tr><th>Check</th><th>Result</th><th>Verdict</th></tr></thead><tbody></tbody></table>
+  <h3>Front speed as the grid is halved</h3>
+  <table id="conv"><thead><tr><th>Grid spacing (mm)</th><th>Measured speed (mm/min)</th><th>Exact speed (mm/min)</th><th>Error (mm/min)</th><th>Error shrinks by</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section aria-labelledby="h2d">
+  <h2 id="h2d">A 14 mm sheet, with and without an infarct</h2>
+  <p>The same equations in two dimensions, computed offline at 0.02 mm spacing with the healthy-cortex values. The gray disc is dead tissue that potassium cannot cross.</p>
+  <div class="presets" id="presets2" role="group" aria-label="Sheet cases"></div>
+  <p id="note2" class="note"></p>
+  <div class="play narrow">
+    <button id="play2" type="button">Play</button>
+    <input id="time2" type="range" min="0" max="100" value="0" aria-label="Time on the sheet">
+    <output id="tlabel2"></output>
+  </div>
+  <canvas id="sheet" height="480"></canvas>
+</section>
+
+<section aria-labelledby="hs" class="about">
+  <h2 id="hs">What to know about the model</h2>
+  <p>The cubic makes tissue bistable. Below the threshold <i>K</i><sub>θ</sub> potassium is cleared; above it neurons dump more potassium until the plateau <i>K</i><sub>max</sub>. Diffusion carries the excess to the neighbours and pushes them over the threshold too. With <i>w</i> = 0 the front has an exact speed, <span class="nowrap"><i>c</i> = √(<i>Dk</i>/2)&thinsp;(1 − 2<i>a</i>)</span> with <span class="nowrap"><i>a</i> = (<i>K</i><sub>θ</sub>−<i>K</i><sub>0</sub>)/(<i>K</i><sub>max</sub>−<i>K</i><sub>0</sub>)</span>.</p>
+  <p>The rate <i>k</i> = 5 s⁻¹ was chosen so that this formula gives about 3 mm/min. The model therefore does not predict the measured speed; it is fitted to it. The recovery term is multiplied by (<i>K</i>−<i>K</i><sub>0</sub>), as in Rogers and McCulloch's heart model, because the additive form used in the review below can push potassium below zero.</p>
+  <h3>Sources</h3>
+  <ul>
+    <li>B. Grafstein (1963), in <i>Brain Function: Cortical Excitability and Steady Potentials</i>, ed. M. Brazier, Univ. of California Press, 87–124. The original model, with analysis by Hodgkin and Huxley.</li>
+    <li>B.-J. Zandt, B. ten Haken, M. van Putten, M. Dahlem (2015), <a href="https://arxiv.org/abs/1411.4554">How does spreading depression spread?</a> <i>Rev. Neurosci.</i> Model equations 6 to 8.</li>
+    <li>B.-J. Zandt, B. ten Haken, M. van Putten (2013), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6618914">Diffusing substances during spreading depolarization</a>, <i>J. Neurosci.</i> Effective <i>D</i> = 2×10⁻⁹ m²/s.</li>
+    <li>C. Ayata, M. Lauritzen (2015), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4491545">Spreading depression, spreading depolarizations, and the cerebral vasculature</a>, <i>Physiol. Rev.</i> 95, 953–993. Rest, threshold and peak potassium.</li>
+    <li>H. Nakamura et al. (2010), <a href="https://doi.org/10.1093/brain/awq117">Spreading depolarizations cycle around and enlarge focal ischaemic brain lesions</a>, <i>Brain</i> 133, 1994–2006.</li>
+    <li>J. Rogers, A. McCulloch (1994), A collocation–Galerkin finite element model of cardiac action potential propagation, <i>IEEE Trans. Biomed. Eng.</i> 41, 743–757.</li>
+  </ul>
+  <p class="ai">AI use: this page and its solver were written with Claude (Anthropic).</p>
+</section>
+</main>
+<script src="solver.js"></script>
+<script src="data2d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
